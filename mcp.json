@@ -1,0 +1,14 @@
+{
+    "mcpServers": {
+      "shiprocket": {
+        "command": "npm",
+        "args": ["--prefix", "/Users/marshee/shiprocket-mcp", "start", "--silent"],
+        "env": {
+          "SELLER_EMAIL": "happy@marshee.com",
+          "SELLER_PASSWORD": "Happy@marshee#9999"
+        }
+      }
+    }
+  }
+
+  
