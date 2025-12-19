@@ -91,3 +91,4 @@ Clients (Claude or Cursor) can access the following tools to interact with Shipr
 - "What are the courier options and delivery times from Delhi to Bangalore for a 0.5 KG COD package?"
 - "Where is my order?"
 - "How long will it take to deliver a package to Mumbai?"
+# shiprocket
