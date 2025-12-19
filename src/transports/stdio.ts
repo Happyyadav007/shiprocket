@@ -1,3 +1,4 @@
+import "dotenv/config";
 import { API_DOMAINS } from "@/config";
 import { connectionsBySessionId, globalSessionId } from "@/mcp/connections";
 import { mcpServer } from "@/mcp/index";
@@ -15,9 +16,20 @@ const transport = new StdioServerTransport();
       throw new Error("Seller email and password is required in ENV");
     }
 
+    console.log("Attempting login with email:", sellerEmail);
+    console.log("Password length:", sellerPassword.length);
+    console.log("API URL:", `${API_DOMAINS.SHIPROCKET}/v1/external/auth/login`);
+
     const url = `${API_DOMAINS.SHIPROCKET}/v1/external/auth/login`;
+    const requestPayload = { email: sellerEmail, password: sellerPassword };
+    console.log("Request payload:", { email: sellerEmail, password: "***" });
+    
     const data = (
-      await axios.post(url, { email: sellerEmail, password: sellerPassword })
+      await axios.post(url, requestPayload, {
+        headers: {
+          "Content-Type": "application/json",
+        },
+      })
     ).data;
 
     const sellerToken = data.token as string;
